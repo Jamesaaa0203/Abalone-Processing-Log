@@ -17,246 +17,149 @@
   <script>
     tailwind.config = {
       darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Syne', 'sans-serif'],
-            mono: ['"DM Mono"', 'monospace'],
-          }
-        }
-      }
+      theme: { extend: { fontFamily: { display: ['Syne','sans-serif'], mono: ['"DM Mono"','monospace'] } } }
     }
   </script>
 
   <style>
-    /* ── Base ─────────────────────────────────────── */
-    body { font-family: 'Syne', sans-serif; }
-    .mono { font-family: 'DM Mono', monospace; }
+    body { font-family:'Syne',sans-serif; }
+    .mono { font-family:'DM Mono',monospace; }
 
-    /* ── Card ─────────────────────────────────────── */
-    html:not(.dark) .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-    }
-    html.dark .card {
-      background: #1e293b;
-      border: 1px solid #2d3f52;
-    }
-
-    /* ── Field inputs ─────────────────────────────── */
+    /* ── Fields ──────────────────────────────────────────────── */
     .field {
-      width: 100%;
-      padding: 0.5rem 0.75rem;
-      border-radius: 0.5rem;
-      border: 1.5px solid;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.875rem;
-      transition: border-color 0.15s, box-shadow 0.15s;
-      outline: none;
-      line-height: 1.4;
+      width:100%; padding:0.5rem 0.75rem; border-radius:0.5rem;
+      border:2px solid; font-family:'DM Mono',monospace; font-size:0.8rem;
+      line-height:1.5; transition:border-color 0.12s,background 0.12s; outline:none;
     }
-    html:not(.dark) .field {
-      background: #f8fafc;
-      border-color: #cbd5e1;
-      color: #0f172a;
-    }
-    html:not(.dark) .field:focus {
-      background: #fff;
-      border-color: #0d9488;
-      box-shadow: 0 0 0 3px rgba(13,148,136,0.1);
-    }
-    html.dark .field {
-      background: #0f172a;
-      border-color: #334155;
-      color: #f1f5f9;
-    }
-    html.dark .field:focus {
-      border-color: #14b8a6;
-      box-shadow: 0 0 0 3px rgba(20,184,166,0.12);
-    }
-    .field::placeholder { opacity: 0.35; }
-    .field[readonly] { opacity: 0.65; cursor: default; }
-
-    /* Select arrow */
+    html:not(.dark) .field { background:#f8fafc; border-color:#e2e8f0; color:#0f172a; }
+    html:not(.dark) .field:focus { background:#fff; border-color:#0d9488; box-shadow:0 0 0 3px rgba(13,148,136,.08); }
+    html.dark .field { background:#0b1329; border-color:#3a506b; color:#f1f5f9; }
+    html.dark .field:focus { border-color:#14b8a6; box-shadow:0 0 0 3px rgba(20,184,166,.1); }
+    .field::placeholder { opacity:.3; }
+    .field[readonly] { opacity:.55; cursor:default; }
     select.field {
-      -webkit-appearance: none;
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.75rem center;
-      padding-right: 2.5rem;
-    }
-    html.dark select.field {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      -webkit-appearance:none; appearance:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat:no-repeat; background-position:right 0.75rem center; padding-right:2.5rem;
     }
 
-    /* ── Labels ───────────────────────────────────── */
-    .lbl {
-      display: block;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      opacity: 0.45;
-      margin-bottom: 0.3rem;
-    }
-
-    /* ── Auto badge ───────────────────────────────── */
-    .auto-wrap { position: relative; }
+    /* ── Auto badge ──────────────────────────────────────────── */
+    .auto-wrap { position:relative; }
     .auto-badge {
-      position: absolute;
-      right: 0.625rem;
-      top: 50%;
-      transform: translateY(-50%);
-      font-family: 'DM Mono', monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.06em;
-      color: #14b8a6;
-      pointer-events: none;
-      font-weight: 500;
+      position:absolute; right:.6rem; top:50%; transform:translateY(-50%);
+      font-family:'DM Mono',monospace; font-size:.55rem; letter-spacing:.08em;
+      font-weight:500; color:#0d9488; pointer-events:none;
     }
+    html.dark .auto-badge { color:#14b8a6; }
 
-    /* ── Batch card slide-in ─────────────────────── */
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-10px); }
-      to   { opacity: 1; transform: translateY(0);     }
-    }
-    .batch-card { animation: slideDown 0.2s ease-out; }
+    /* ── Card components (used in dynamic HTML) ──────────────── */
+    .bcard { border:2px solid; border-radius:.75rem; overflow:hidden; }
+    html:not(.dark) .bcard { background:#fff; border-color:#e2e8f0; }
+    html.dark      .bcard { background:#1c2541; border-color:#3a506b; }
 
-    /* ── Spinner ──────────────────────────────────── */
-    @keyframes rotateSpin { to { transform: rotate(360deg); } }
-    .spin-anim { animation: rotateSpin 0.7s linear infinite; display: inline-block; }
+    .bcard-head { border-bottom:2px solid; padding:.75rem 1rem; display:flex; align-items:center; justify-content:space-between; }
+    html:not(.dark) .bcard-head { background:#f8fafc; border-color:#e2e8f0; }
+    html.dark      .bcard-head { background:#0b1329;  border-color:#3a506b; }
 
-    /* ── Iridescent header bar ────────────────────── */
-    @keyframes iris {
-      0%,100% { background-position: 0% 50%; }
-      50%      { background-position: 100% 50%; }
-    }
+    .bcard-divider { border-top:1px solid; margin:.25rem 0; }
+    html:not(.dark) .bcard-divider { border-color:#f1f5f9; }
+    html.dark      .bcard-divider { border-color:#3a506b; }
+
+    /* ── Summary inner boxes ─────────────────────────────────── */
+    .sum-box { border:1px solid; border-radius:.5rem; padding:.75rem; }
+    html:not(.dark) .sum-box { background:#f8fafc; border-color:#e2e8f0; }
+    html.dark      .sum-box { background:#0b1329;  border-color:#3a506b; }
+
+    /* ── Table sticky date column ────────────────────────────── */
+    .tbl-date { position:sticky; left:0; z-index:2; }
+    html:not(.dark) .tbl-date      { background:#fff; }
+    html.dark      .tbl-date      { background:#1c2541; }
+    html:not(.dark) tr.row-alt .tbl-date { background:#f8fafc; }
+    html.dark      tr.row-alt .tbl-date { background:rgba(11,19,41,.96); }
+    html:not(.dark) tr.tbl-foot .tbl-date { background:#f0fdf9; }
+    html.dark      tr.tbl-foot .tbl-date { background:rgba(13,148,136,.08); }
+    html:not(.dark) tr.tbl-foot td { background:#f0fdf9; }
+    html.dark      tr.tbl-foot td { background:rgba(13,148,136,.08); }
+
+    /* ── Animations ──────────────────────────────────────────── */
+    @keyframes slideDown { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+    .batch-card { animation:slideDown .2s ease-out; }
+    @keyframes rotateSpin { to{transform:rotate(360deg)} }
+    .spin-anim { animation:rotateSpin .7s linear infinite; display:inline-block; }
+    @keyframes iris { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
     .iris-bar {
-      height: 2.5px;
-      background: linear-gradient(90deg, #14b8a6, #38bdf8, #818cf8, #e879f9, #fb7185, #14b8a6);
-      background-size: 300% 100%;
-      animation: iris 5s ease infinite;
+      height:2.5px;
+      background:linear-gradient(90deg,#0d9488,#38bdf8,#818cf8,#e879f9,#fb7185,#0d9488);
+      background-size:300% 100%; animation:iris 5s ease infinite;
     }
 
-    /* ── Tab active state ─────────────────────────── */
-    .tab-active {
-      background: #0d9488 !important;
-      color: #ffffff !important;
-    }
+    /* ── Tabs ────────────────────────────────────────────────── */
+    .tab-active { background:#0d9488 !important; color:#fff !important; }
 
-    /* ── Toast ────────────────────────────────────── */
+    /* ── Toast ───────────────────────────────────────────────── */
     #toast {
-      position: fixed;
-      bottom: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(90px);
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-      z-index: 300;
-      min-width: 260px;
-      max-width: 88vw;
-      border-radius: 0.875rem;
-      padding: 0.7rem 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      position:fixed; bottom:1.5rem; left:50%;
+      transform:translateX(-50%) translateY(80px);
+      transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+      z-index:300; min-width:260px; max-width:88vw;
+      border-radius:.75rem; padding:.65rem 1rem;
+      display:flex; align-items:center; gap:.6rem;
+      box-shadow:0 8px 32px rgba(0,0,0,.25);
     }
-    #toast.show { transform: translateX(-50%) translateY(0); }
+    #toast.show { transform:translateX(-50%) translateY(0); }
 
-    /* ── View switching ───────────────────────────── */
-    .view { display: none; }
-    .view.active { display: block; }
+    /* ── Views ───────────────────────────────────────────────── */
+    .view { display:none; }
+    .view.active { display:block; }
 
-    /* ── Table ────────────────────────────────────── */
-    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* ── Table scroll ────────────────────────────────────────── */
+    .tbl-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
 
-    /* ── Summary values ───────────────────────────── */
-    .sval {
-      font-family: 'DM Mono', monospace;
-      font-size: 1.05rem;
-      font-weight: 500;
-      line-height: 1.3;
-    }
+    /* ── Status badge ────────────────────────────────────────── */
+    .badge { display:inline-block; padding:.1rem .5rem; border-radius:999px; font-family:'DM Mono',monospace; font-size:.68rem; font-weight:500; border:1px solid; }
+    .badge-good { background:rgba(20,184,166,.08); color:#0f766e; border-color:rgba(20,184,166,.25); }
+    .badge-weak { background:rgba(251,113,133,.08); color:#be123c; border-color:rgba(251,113,133,.25); }
+    html.dark .badge-good { background:rgba(20,184,166,.12); color:#2dd4bf; border-color:rgba(20,184,166,.3); }
+    html.dark .badge-weak { background:rgba(251,113,133,.12); color:#fda4af; border-color:rgba(251,113,133,.3); }
 
-    /* ── PIN input ────────────────────────────────── */
-    .pin-field {
-      letter-spacing: 0.45em;
-      text-align: center;
-      font-size: 1.4rem;
-      font-family: 'DM Mono', monospace;
-    }
+    /* ── PIN ─────────────────────────────────────────────────── */
+    .pin-field { letter-spacing:.45em; text-align:center; font-size:1.5rem; }
 
-    /* ── Status badge ─────────────────────────────── */
-    .badge {
-      display: inline-block;
-      padding: 0.1rem 0.5rem;
-      border-radius: 999px;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 500;
-    }
-    .badge-good { background: rgba(20,184,166,0.12); color: #0f766e; }
-    .badge-weak { background: rgba(251,113,133,0.14); color: #be123c; }
-    html.dark .badge-good { background: rgba(20,184,166,0.18); color: #2dd4bf; }
-    html.dark .badge-weak { background: rgba(251,113,133,0.18); color: #fda4af; }
-
-    /* ── Scrollbar ────────────────────────────────── */
-    ::-webkit-scrollbar { width: 4px; height: 4px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #475569; border-radius: 2px; }
-
-    /* ── Batch divider lines ──────────────────────── */
-    html:not(.dark) .batch-divider { border-color: #e2e8f0; }
-    html.dark .batch-divider { border-color: #2d3f52; }
-
-    /* ── Table row zebra ──────────────────────────── */
-    html:not(.dark) .row-alt { background: #f8fafc; }
-    html.dark .row-alt { background: rgba(255,255,255,0.025); }
-    html:not(.dark) .tbl-border { border-color: #f1f5f9; }
-    html.dark .tbl-border { border-color: rgba(255,255,255,0.05); }
+    /* ── Scrollbar ───────────────────────────────────────────── */
+    ::-webkit-scrollbar { width:4px; height:4px; }
+    ::-webkit-scrollbar-track { background:transparent; }
+    ::-webkit-scrollbar-thumb { background:#3a506b; border-radius:2px; }
   </style>
 </head>
 
-<body class="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+<body class="min-h-screen bg-slate-50 dark:bg-[#0b1329] text-slate-900 dark:text-white transition-colors duration-300">
 
-  <!-- Iridescent top line -->
   <div class="iris-bar"></div>
 
   <!-- ═══ HEADER ════════════════════════════════════════════════ -->
-  <header class="sticky top-0 z-50 bg-slate-50/92 dark:bg-slate-900/92 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <header class="sticky top-0 z-50 bg-white dark:bg-[#0b1329] border-b-2 border-slate-200 dark:border-[#1c2541] shadow-sm">
     <div class="max-w-2xl mx-auto px-4">
 
-      <!-- Tunnel-mode back link -->
       <div id="tunnel-back" class="hidden pt-2 pb-0.5">
         <a href="https://aquaculture-master-hub.vercel.app"
-           class="inline-flex items-center gap-1.5 mono text-xs font-medium text-teal-600 dark:text-teal-400 hover:underline">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-            <polyline points="15 18 9 12 15 6"/>
-          </svg>
+           class="mono inline-flex items-center gap-1.5 text-xs font-medium text-teal-600 dark:text-[#5bc0be] hover:underline">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="15 18 9 12 15 6"/></svg>
           Kembali ke Master Hub
         </a>
       </div>
 
       <div class="py-3 flex items-center justify-between">
-        <!-- Identity -->
         <div>
-          <div class="mono text-xs opacity-35 uppercase tracking-widest mb-0.5 leading-none">Abalone Ops · Modul 4</div>
-          <h1 class="text-lg leading-tight" style="font-family:'Syne',sans-serif;font-weight:800;">
-            Log Pemprosesan
-          </h1>
+          <p class="mono text-xs uppercase tracking-widest opacity-35 mb-0.5 leading-none">Abalone Ops · Modul 4</p>
+          <h1 class="text-xl font-black tracking-tight uppercase leading-tight">Log Pemprosesan</h1>
         </div>
-
-        <!-- Tab navigation -->
-        <div class="flex rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
+        <div class="flex rounded-lg overflow-hidden border-2 border-slate-200 dark:border-[#3a506b] bg-slate-100 dark:bg-[#1c2541]">
           <button id="tab-worker" onclick="switchTab('worker')"
-                  class="tab-btn px-3.5 py-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 transition-all"
-                  style="font-family:'Syne',sans-serif;">
+                  class="tab-btn px-3.5 py-1.5 text-xs font-black uppercase tracking-wide text-slate-400 dark:text-slate-500 transition-all">
             Borang
           </button>
           <button id="tab-manager" onclick="switchTab('manager')"
-                  class="tab-btn px-3.5 py-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 transition-all"
-                  style="font-family:'Syne',sans-serif;">
+                  class="tab-btn px-3.5 py-1.5 text-xs font-black uppercase tracking-wide text-slate-400 dark:text-slate-500 transition-all">
             Pengurus
           </button>
         </div>
@@ -267,116 +170,96 @@
   <!-- ═══ MAIN ══════════════════════════════════════════════════ -->
   <main class="max-w-2xl mx-auto px-4 pb-28">
 
-    <!-- ────────────────────────────────────────────────────────
-         VIEW 1 · WORKER FORM (Bahasa Malaysia)
-    ──────────────────────────────────────────────────────────── -->
+    <!-- ── WORKER FORM ─────────────────────────────────────────── -->
     <div id="view-worker" class="view active pt-4 space-y-4">
 
-      <!-- Webhook setup banner -->
-      <div id="hook-banner" class="hidden card rounded-xl p-4 border-2 border-dashed border-amber-400 dark:border-amber-500/70">
-        <p class="font-bold text-sm mb-0.5" style="font-family:'Syne',sans-serif;">⚙️ Tetapan URL Webhook</p>
-        <p class="mono text-xs opacity-50 mb-3">
-          Masukkan URL Google Apps Script untuk menyimpan data ke Google Sheet.
-        </p>
-        <input id="hook-input" type="url" placeholder="https://script.google.com/macros/s/…/exec"
-               class="field mb-2" autocomplete="off" spellcheck="false">
-        <button onclick="saveHook()"
-                class="w-full py-2 rounded-lg text-sm font-bold bg-teal-600 hover:bg-teal-700 text-white transition-colors"
-                style="font-family:'Syne',sans-serif;">
+      <!-- Webhook banner -->
+      <div id="hook-banner" class="hidden bcard border-dashed border-amber-400 dark:border-amber-500/60 p-4" style="border-style:dashed;">
+        <p class="font-black text-sm uppercase tracking-wide mb-0.5">⚙ Tetapan URL Webhook</p>
+        <p class="mono text-xs opacity-50 mb-3">Masukkan URL Google Apps Script</p>
+        <input id="hook-input" type="url" placeholder="https://script.google.com/macros/s/…/exec" class="field mb-2" autocomplete="off">
+        <button onclick="saveHook()" class="w-full py-2 rounded-lg text-sm font-black uppercase tracking-wide bg-teal-600 hover:bg-teal-700 text-white transition-colors">
           Simpan URL
         </button>
       </div>
 
-      <!-- Session header card -->
-      <div class="card rounded-xl p-4 flex items-center justify-between">
+      <!-- Session header -->
+      <div class="bg-white dark:bg-[#1c2541] border-2 border-slate-200 dark:border-[#3a506b] rounded-xl p-4 flex items-center justify-between">
         <div>
-          <p class="font-bold text-base leading-tight" style="font-family:'Syne',sans-serif;">
-            Sesi Pemprosesan
-          </p>
-          <p class="mono text-xs opacity-40 mt-0.5" id="today-label"></p>
+          <p class="text-xs font-black text-slate-400 uppercase tracking-widest mb-1">Sesi Pemprosesan</p>
+          <p class="mono text-xs opacity-40 leading-tight" id="today-label"></p>
         </div>
         <div class="text-right">
-          <p class="mono text-xs opacity-40 mb-0.5">Batch Aktif</p>
-          <p class="mono text-2xl font-medium text-teal-500 dark:text-teal-400 leading-none" id="active-count">1</p>
+          <p class="text-xs font-black text-slate-400 uppercase tracking-widest mb-1">Batch Aktif</p>
+          <p class="mono text-3xl font-medium text-teal-600 dark:text-[#5bc0be] leading-none" id="active-count">1</p>
         </div>
       </div>
 
-      <!-- Dynamic batch cards inserted here -->
-      <div id="batch-wrap" class="space-y-4"></div>
+      <!-- Batch cards -->
+      <div id="batch-wrap" class="space-y-3"></div>
 
-      <!-- Add batch button -->
+      <!-- Add batch -->
       <button onclick="addBatch()"
-              class="w-full py-3 rounded-xl text-sm font-bold border-2 border-dashed border-slate-300 dark:border-slate-700 text-slate-400 hover:border-teal-500 hover:text-teal-500 dark:hover:border-teal-600 dark:hover:text-teal-400 transition-all flex items-center justify-center gap-2"
-              style="font-family:'Syne',sans-serif;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <line x1="12" y1="5" x2="12" y2="19"/>
-          <line x1="5" y1="12" x2="19" y2="12"/>
+              class="w-full py-3 rounded-xl font-black text-sm uppercase tracking-wide border-2 border-dashed border-slate-300 dark:border-[#3a506b] text-slate-400 hover:border-teal-500 hover:text-teal-600 dark:hover:border-teal-500 dark:hover:text-[#5bc0be] transition-all flex items-center justify-center gap-2">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
         </svg>
         Tambah Batch
       </button>
 
-      <!-- Summary card -->
-      <div class="card rounded-xl p-4">
-        <p class="mono text-xs uppercase tracking-widest opacity-40 mb-4">Ringkasan Sesi</p>
-        <div class="grid grid-cols-2 gap-x-6 gap-y-4">
-          <div>
-            <p class="lbl">Jumlah Batch</p>
-            <p class="sval text-teal-500 dark:text-teal-400" id="s-count">0</p>
+      <!-- Summary -->
+      <div class="bg-white dark:bg-[#1c2541] border-2 border-slate-200 dark:border-[#3a506b] rounded-xl p-4">
+        <p class="text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Ringkasan Sesi</p>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="sum-box">
+            <p class="text-xs font-black text-slate-400 uppercase tracking-wider">Jumlah Batch</p>
+            <p class="mono text-2xl font-medium text-teal-600 dark:text-[#5bc0be] mt-1 leading-none" id="s-count">0</p>
           </div>
-          <div>
-            <p class="lbl">Jumlah Berat Hidup</p>
-            <p class="sval" id="s-live">0.00 kg</p>
+          <div class="sum-box">
+            <p class="text-xs font-black text-slate-400 uppercase tracking-wider">Jum. Berat Hidup</p>
+            <p class="mono text-2xl font-medium mt-1 leading-none" id="s-live">0.00 kg</p>
           </div>
-          <div>
-            <p class="lbl">Jumlah Berat Hasil</p>
-            <p class="sval" id="s-yield">0.00 kg</p>
+          <div class="sum-box">
+            <p class="text-xs font-black text-slate-400 uppercase tracking-wider">Jum. Berat Hasil</p>
+            <p class="mono text-2xl font-medium mt-1 leading-none" id="s-yield">0.00 kg</p>
           </div>
-          <div>
-            <p class="lbl">Purata Peratus Hasil</p>
-            <p class="sval text-teal-500 dark:text-teal-400" id="s-avg">— %</p>
+          <div class="sum-box">
+            <p class="text-xs font-black text-slate-400 uppercase tracking-wider">Purata Hasil %</p>
+            <p class="mono text-2xl font-medium text-teal-600 dark:text-[#5bc0be] mt-1 leading-none" id="s-avg">—</p>
           </div>
         </div>
       </div>
 
       <!-- Submit button -->
       <button onclick="submitData()" id="submit-btn"
-              class="w-full py-4 rounded-xl text-white font-bold text-base bg-teal-600 hover:bg-teal-700 active:bg-teal-800 disabled:opacity-60 transition-colors shadow-lg shadow-teal-900/20 flex items-center justify-center gap-2"
-              style="font-family:'Syne',sans-serif;">
-        <svg id="send-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <path d="M22 2L11 13"/>
-          <path d="M22 2L15 22L11 13L2 9L22 2z"/>
+              class="w-full py-4 rounded-xl text-white font-black text-sm uppercase tracking-widest bg-teal-600 hover:bg-teal-700 active:bg-teal-800 disabled:opacity-60 transition-colors shadow-lg flex items-center justify-center gap-2.5">
+        <svg id="send-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2z"/>
         </svg>
         <span id="submit-label">Hantar ke Google Sheet</span>
       </button>
 
-      <!-- Reset webhook link -->
-      <button onclick="showHookBanner()"
-              class="mono w-full text-center text-xs opacity-25 hover:opacity-50 transition-opacity py-1.5">
+      <button onclick="showHookBanner()" class="mono w-full text-center text-xs opacity-20 hover:opacity-50 transition-opacity py-1.5">
         ⚙ tetapkan semula url webhook
       </button>
     </div>
 
-    <!-- ────────────────────────────────────────────────────────
-         VIEW 2 · MANAGER PIN
-    ──────────────────────────────────────────────────────────── -->
+    <!-- ── PIN VIEW ────────────────────────────────────────────── -->
     <div id="view-pin" class="view pt-10">
       <div class="max-w-xs mx-auto">
-        <div class="card rounded-2xl p-6 text-center">
-          <div class="w-12 h-12 rounded-full bg-teal-100 dark:bg-teal-900/40 flex items-center justify-center mx-auto mb-4">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                 class="text-teal-600 dark:text-teal-400">
-              <rect x="3" y="11" width="18" height="11" rx="2"/>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        <div class="bg-white dark:bg-[#1c2541] border-2 border-slate-200 dark:border-[#3a506b] rounded-2xl p-6 text-center shadow-sm">
+          <div class="w-12 h-12 bg-teal-500/10 border-2 border-teal-500/30 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-teal-600 dark:text-[#5bc0be]">
+              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
           </div>
-          <h2 class="font-bold text-xl mb-1" style="font-family:'Syne',sans-serif;">Papan Pemuka</h2>
-          <p class="mono text-xs opacity-40 mb-6">Masukkan PIN pengurus untuk teruskan</p>
+          <h2 class="font-black text-xl uppercase tracking-wide mb-1">Manager Terminal</h2>
+          <p class="mono text-xs opacity-40 mb-6">Masukkan PIN pengurus</p>
           <input id="pin-in" type="password" inputmode="numeric" maxlength="6"
                  placeholder="••••" class="field pin-field mb-4"
                  onkeydown="if(event.key==='Enter') checkPIN()">
           <button onclick="checkPIN()"
-                  class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition-colors"
-                  style="font-family:'Syne',sans-serif;">
+                  class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-black text-sm uppercase tracking-widest transition-colors">
             Masuk
           </button>
           <p id="pin-err" class="mono text-xs text-rose-400 mt-3 hidden">PIN tidak sah. Cuba lagi.</p>
@@ -384,80 +267,73 @@
       </div>
     </div>
 
-    <!-- ────────────────────────────────────────────────────────
-         VIEW 3 · MANAGER DASHBOARD (English)
-    ──────────────────────────────────────────────────────────── -->
+    <!-- ── MANAGER DASHBOARD ───────────────────────────────────── -->
     <div id="view-dash" class="view pt-4">
 
-      <!-- Controls -->
+      <!-- Controls row -->
       <div class="flex items-end gap-3 mb-4">
         <div class="flex-1">
-          <label class="lbl">Filter by Month</label>
+          <p class="text-xs font-black text-slate-400 uppercase tracking-widest mb-2">Filter by Month</p>
           <input type="month" id="month-pick" class="field" onchange="applyFilter()">
         </div>
         <button onclick="fetchLogs()" id="refresh-btn"
-                class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white text-sm font-bold transition-colors whitespace-nowrap"
-                style="font-family:'Syne',sans-serif;">
+                class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white font-black text-xs uppercase tracking-wider transition-colors whitespace-nowrap">
           <svg id="ri" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="M23 4v6h-6"/>
-            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            <path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
           </svg>
           Refresh
         </button>
       </div>
 
-      <!-- Stats strip -->
-      <div class="grid grid-cols-3 gap-2 mb-4">
-        <div class="card rounded-xl p-3 text-center">
-          <p class="mono text-xs opacity-40 mb-1">Sessions</p>
-          <p class="mono font-medium text-teal-500 dark:text-teal-400 text-lg leading-none" id="ds-sess">—</p>
-        </div>
-        <div class="card rounded-xl p-3 text-center">
-          <p class="mono text-xs opacity-40 mb-1">Batches</p>
-          <p class="mono font-medium text-lg leading-none" id="ds-batch">—</p>
-        </div>
-        <div class="card rounded-xl p-3 text-center">
-          <p class="mono text-xs opacity-40 mb-1">Avg Yield %</p>
-          <p class="mono font-medium text-teal-500 dark:text-teal-400 text-lg leading-none" id="ds-avg">—</p>
+      <!-- Stats panel (matching master hub Operational Summary style) -->
+      <div class="bg-white dark:bg-[#1c2541] border-2 border-slate-200 dark:border-[#3a506b] rounded-xl p-4 mb-4">
+        <p class="text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Monthly Summary</p>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="sum-box">
+            <p class="text-xs font-black text-slate-400 uppercase tracking-wider">Sessions</p>
+            <p class="mono text-xl font-medium text-teal-600 dark:text-[#5bc0be] mt-1 leading-none" id="ds-sess">—</p>
+          </div>
+          <div class="sum-box">
+            <p class="text-xs font-black text-slate-400 uppercase tracking-wider">Batches</p>
+            <p class="mono text-xl font-medium mt-1 leading-none" id="ds-batch">—</p>
+          </div>
+          <div class="sum-box">
+            <p class="text-xs font-black text-slate-400 uppercase tracking-wider">Avg Yield</p>
+            <p class="mono text-xl font-medium text-teal-600 dark:text-[#5bc0be] mt-1 leading-none" id="ds-avg">—</p>
+          </div>
         </div>
       </div>
 
       <!-- Data table -->
-      <div class="card rounded-xl overflow-hidden mb-4">
+      <div class="bg-white dark:bg-[#1c2541] border-2 border-slate-200 dark:border-[#3a506b] rounded-xl overflow-hidden mb-4">
         <div class="tbl-wrap">
-          <table class="w-full" style="font-family:'DM Mono',monospace;font-size:0.75rem;">
-            <thead class="border-b border-slate-200 dark:border-slate-700">
-              <tr>
-                <th class="mono text-xs opacity-45 px-4 py-3 text-left whitespace-nowrap font-normal uppercase tracking-wider">Date</th>
-                <th class="mono text-xs opacity-45 px-3 py-3 text-center whitespace-nowrap font-normal uppercase tracking-wider">Batch</th>
-                <th class="mono text-xs opacity-45 px-3 py-3 text-right whitespace-nowrap font-normal uppercase tracking-wider">Live kg</th>
-                <th class="mono text-xs opacity-45 px-3 py-3 text-right whitespace-nowrap font-normal uppercase tracking-wider">Yield kg</th>
-                <th class="mono text-xs opacity-45 px-3 py-3 text-right whitespace-nowrap font-normal uppercase tracking-wider">Yield %</th>
-                <th class="mono text-xs opacity-45 px-3 py-3 text-center whitespace-nowrap font-normal uppercase tracking-wider">Water 70°C</th>
-                <th class="mono text-xs opacity-45 px-3 py-3 text-center whitespace-nowrap font-normal uppercase tracking-wider">Core 70°C</th>
-                <th class="mono text-xs opacity-45 px-3 py-3 text-center whitespace-nowrap font-normal uppercase tracking-wider">Temp °C</th>
-                <th class="mono text-xs opacity-45 px-3 py-3 text-center whitespace-nowrap font-normal uppercase tracking-wider">Status</th>
+          <table class="w-full" style="font-family:'DM Mono',monospace;font-size:.72rem;border-collapse:separate;border-spacing:0;">
+            <thead>
+              <tr class="border-b-2 border-slate-200 dark:border-[#3a506b]">
+                <th class="tbl-date text-left text-xs font-black uppercase tracking-wider text-slate-400 px-4 py-3 whitespace-nowrap border-r border-slate-200 dark:border-[#3a506b]">Date</th>
+                <th class="text-center text-xs font-black uppercase tracking-wider text-slate-400 px-3 py-3 whitespace-nowrap">#</th>
+                <th class="text-right text-xs font-black uppercase tracking-wider text-slate-400 px-3 py-3 whitespace-nowrap">Live kg</th>
+                <th class="text-right text-xs font-black uppercase tracking-wider text-slate-400 px-3 py-3 whitespace-nowrap">Yield kg</th>
+                <th class="text-right text-xs font-black uppercase tracking-wider text-slate-400 px-3 py-3 whitespace-nowrap">Yield %</th>
+                <th class="text-center text-xs font-black uppercase tracking-wider text-slate-400 px-3 py-3 whitespace-nowrap">Water 70°C</th>
+                <th class="text-center text-xs font-black uppercase tracking-wider text-slate-400 px-3 py-3 whitespace-nowrap">Core 70°C</th>
+                <th class="text-center text-xs font-black uppercase tracking-wider text-slate-400 px-3 py-3 whitespace-nowrap">Temp °C</th>
+                <th class="text-center text-xs font-black uppercase tracking-wider text-slate-400 px-3 py-3 whitespace-nowrap">Status</th>
               </tr>
             </thead>
             <tbody id="tbl-body">
-              <tr>
-                <td colspan="9" class="mono text-xs opacity-30 text-center py-12">
-                  No data — click Refresh
-                </td>
-              </tr>
+              <tr><td colspan="9" class="mono text-xs opacity-30 text-center py-12">No data — click Refresh</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- Webhook settings (manager side) -->
-      <div class="card rounded-xl p-4">
-        <p class="lbl mb-2">Webhook URL</p>
+      <!-- Webhook settings -->
+      <div class="bg-white dark:bg-[#1c2541] border-2 border-slate-200 dark:border-[#3a506b] rounded-xl p-4">
+        <p class="text-xs font-black text-slate-400 uppercase tracking-widest mb-2">Webhook URL</p>
         <input type="url" id="mgr-hook" class="field text-xs mb-2"
-               placeholder="https://script.google.com/macros/s/…/exec"
-               spellcheck="false" autocomplete="off">
-        <button onclick="saveHookMgr()"
-                class="mono text-xs text-teal-500 hover:text-teal-400 hover:underline transition-colors">
+               placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+        <button onclick="saveHookMgr()" class="mono text-xs text-teal-600 dark:text-[#5bc0be] hover:underline transition-colors">
           Save &amp; Reload
         </button>
       </div>
@@ -465,24 +341,19 @@
 
   </main>
 
-  <!-- Toast notification -->
+  <!-- Toast -->
   <div id="toast">
-    <span id="t-icon" style="font-size:1rem;"></span>
+    <span id="t-icon" style="font-size:.95rem;"></span>
     <span id="t-msg" class="mono text-xs font-medium"></span>
   </div>
 
-  <!-- ═══════════════════════════════════════════════════════════
-       JAVASCRIPT
-  ═══════════════════════════════════════════════════════════ -->
   <script>
   'use strict';
 
-  // ── Config ──────────────────────────────────────────────────
   const PIN      = '3653';
   const HOOK_KEY = 'processing_gas_url';
 
-  // ── State ───────────────────────────────────────────────────
-  let batchList = [];   // [{ id: Number }]
+  let batchList = [];
   let batchSeq  = 0;
   let allRows   = [];
   let unlocked  = false;
@@ -490,70 +361,53 @@
 
   // ── BOOT ────────────────────────────────────────────────────
   (function boot() {
-    // 1. Time-based theme (6am–6pm = light, else dark)
     const h = new Date().getHours();
-    if (h < 6 || h >= 18) {
-      document.getElementById('html-root').classList.add('dark');
-    }
+    if (h < 6 || h >= 18) document.getElementById('html-root').classList.add('dark');
 
-    // 2. Tunnel mode: ?targetTab=manager skips PIN
-    const params = new URLSearchParams(location.search);
-    if (params.get('targetTab') === 'manager') {
+    const p = new URLSearchParams(location.search);
+    if (p.get('targetTab') === 'manager') {
       unlocked = true;
       document.getElementById('tunnel-back').classList.remove('hidden');
-      showView('dash');
-      activateTab('manager');
+      showView('dash'); activateTab('manager');
     } else {
       activateTab('worker');
     }
 
-    // 3. Today label
     document.getElementById('today-label').textContent =
-      new Date().toLocaleDateString('ms-MY', {
-        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-      });
+      new Date().toLocaleDateString('ms-MY', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
 
-    // 4. Month filter default = current month
     const now = new Date();
     document.getElementById('month-pick').value =
-      `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
 
-    // 5. Webhook URL pre-fill
     const url = localStorage.getItem(HOOK_KEY) || '';
-    if (!url) {
-      document.getElementById('hook-banner').classList.remove('hidden');
-    }
+    if (!url) document.getElementById('hook-banner').classList.remove('hidden');
     if (url) {
-      document.getElementById('mgr-hook').value  = url;
+      document.getElementById('mgr-hook').value   = url;
       document.getElementById('hook-input').value = url;
     }
 
-    // 6. Render first batch
     addBatch();
   })();
 
-  // ── TAB / VIEW SWITCHING ─────────────────────────────────────
+  // ── TAB / VIEW ───────────────────────────────────────────────
   function switchTab(t) {
     if (t === 'manager') {
       if (!unlocked) {
-        showView('pin');
-        activateTab('manager');
-        // Focus PIN field after short delay
+        showView('pin'); activateTab('manager');
         setTimeout(() => document.getElementById('pin-in').focus(), 150);
         return;
       }
-      showView('dash');
-      activateTab('manager');
+      showView('dash'); activateTab('manager');
       if (!allRows.length) fetchLogs();
     } else {
-      showView('worker');
-      activateTab('worker');
+      showView('worker'); activateTab('worker');
     }
   }
 
-  function showView(name) {
+  function showView(n) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    document.getElementById('view-' + name).classList.add('active');
+    document.getElementById('view-' + n).classList.add('active');
   }
 
   function activateTab(t) {
@@ -562,17 +416,14 @@
     if (btn) btn.classList.add('tab-active');
   }
 
-  // ── WEBHOOK MANAGEMENT ───────────────────────────────────────
+  // ── WEBHOOK ──────────────────────────────────────────────────
   function saveHook() {
     const v = document.getElementById('hook-input').value.trim();
-    if (!v.includes('script.google.com')) {
-      toast('URL tidak sah. Gunakan URL Google Apps Script.', 'err');
-      return;
-    }
+    if (!v.includes('script.google.com')) { toast('URL tidak sah.', 'err'); return; }
     localStorage.setItem(HOOK_KEY, v);
     document.getElementById('hook-banner').classList.add('hidden');
     document.getElementById('mgr-hook').value = v;
-    toast('URL webhook disimpan ✓', 'ok');
+    toast('URL disimpan ✓', 'ok');
   }
 
   function saveHookMgr() {
@@ -581,16 +432,15 @@
     localStorage.setItem(HOOK_KEY, v);
     document.getElementById('hook-input').value = v;
     document.getElementById('hook-banner').classList.add('hidden');
-    toast('URL disimpan ✓', 'ok');
-    fetchLogs();
+    toast('URL disimpan ✓', 'ok'); fetchLogs();
   }
 
   function showHookBanner() {
     document.getElementById('hook-banner').classList.remove('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top:0, behavior:'smooth' });
   }
 
-  // ── BATCH HELPERS ────────────────────────────────────────────
+  // ── BATCH ────────────────────────────────────────────────────
   function todayISO() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -603,80 +453,70 @@
 
     const el = document.createElement('div');
     el.id = `bc-${id}`;
-    el.className = 'batch-card card rounded-xl p-4';
+    el.className = 'batch-card bcard';
 
     el.innerHTML = `
-      <!-- Batch header row -->
-      <div class="flex items-center justify-between mb-4">
-        <div class="flex items-center gap-2.5">
-          <span class="w-7 h-7 rounded-lg bg-teal-600 text-white mono text-xs flex items-center justify-center font-medium flex-shrink-0">${id}</span>
-          <span class="font-bold text-sm" style="font-family:'Syne',sans-serif;">Batch ${id}</span>
+      <div class="bcard-head">
+        <div style="display:flex;align-items:center;gap:.625rem;">
+          <span style="width:1.75rem;height:1.75rem;border-radius:.5rem;background:#0d9488;color:#fff;font-family:'DM Mono',monospace;font-size:.75rem;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${id}</span>
+          <span style="font-weight:900;font-size:.875rem;text-transform:uppercase;letter-spacing:.05em;">Batch ${id}</span>
         </div>
-        <button onclick="delBatch(${id})"
-                class="mono text-xs opacity-25 hover:opacity-70 hover:text-rose-400 transition-all px-2 py-1 rounded-md">
-          × Padam
-        </button>
+        <button onclick="delBatch(${id})" style="font-family:'DM Mono',monospace;font-size:.7rem;opacity:.3;padding:.25rem .5rem;border-radius:.375rem;transition:all .15s;cursor:pointer;background:none;border:none;color:inherit;" onmouseover="this.style.opacity='.8';this.style.color='#f43f5e';" onmouseout="this.style.opacity='.3';this.style.color='';">× Padam</button>
       </div>
 
-      <!-- Tarikh -->
-      <div class="mb-3">
-        <label class="lbl">Tarikh</label>
-        <input type="date" id="d${id}-date" value="${todayISO()}"
-               class="field" onchange="calcSummary()">
-      </div>
+      <div style="padding:1rem;display:flex;flex-direction:column;gap:.75rem;">
 
-      <!-- Berat Hidup + Berat Hasil -->
-      <div class="grid grid-cols-2 gap-3 mb-3">
         <div>
-          <label class="lbl">Berat Hidup (kg)</label>
-          <input type="number" id="d${id}-live" step="0.01" min="0" placeholder="0.00"
-                 class="field" oninput="calcYield(${id})">
+          <label style="display:block;font-family:'DM Mono',monospace;font-size:.6rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;opacity:.45;margin-bottom:.375rem;">Tarikh</label>
+          <input type="date" id="d${id}-date" value="${todayISO()}" class="field" onchange="calcSummary()">
         </div>
-        <div>
-          <label class="lbl">Berat Hasil (kg)</label>
-          <input type="number" id="d${id}-yield" step="0.01" min="0" placeholder="0.00"
-                 class="field" oninput="calcYield(${id})">
-        </div>
-      </div>
 
-      <!-- Peratus Hasil (auto) -->
-      <div class="mb-3">
-        <label class="lbl">Peratus Hasil (%)</label>
-        <div class="auto-wrap">
-          <input type="text" id="d${id}-pct" readonly placeholder="auto-kira…"
-                 class="field" style="padding-right:3.25rem;">
-          <span class="auto-badge">AUTO</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+          <div>
+            <label style="display:block;font-family:'DM Mono',monospace;font-size:.6rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;opacity:.45;margin-bottom:.375rem;">Berat Hidup (kg)</label>
+            <input type="number" id="d${id}-live" step="0.01" min="0" placeholder="0.00" class="field" oninput="calcYield(${id})">
+          </div>
+          <div>
+            <label style="display:block;font-family:'DM Mono',monospace;font-size:.6rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;opacity:.45;margin-bottom:.375rem;">Berat Hasil (kg)</label>
+            <input type="number" id="d${id}-yield" step="0.01" min="0" placeholder="0.00" class="field" oninput="calcYield(${id})">
+          </div>
         </div>
-      </div>
 
-      <!-- Masa Air 70°C + Masa Teras 70°C -->
-      <div class="grid grid-cols-2 gap-3 mb-3">
         <div>
-          <label class="lbl">Masa Air 70°C (mm:ss)</label>
-          <input type="text" id="d${id}-wat" maxlength="7" placeholder="12:30"
-                 class="field" oninput="fmtTime(this)">
+          <label style="display:block;font-family:'DM Mono',monospace;font-size:.6rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;opacity:.45;margin-bottom:.375rem;">Peratus Hasil (%)</label>
+          <div class="auto-wrap">
+            <input type="text" id="d${id}-pct" readonly placeholder="auto-kira…" class="field" style="padding-right:3rem;">
+            <span class="auto-badge">AUTO</span>
+          </div>
         </div>
-        <div>
-          <label class="lbl">Masa Teras 70°C (mm:ss)</label>
-          <input type="text" id="d${id}-cor" maxlength="7" placeholder="08:45"
-                 class="field" oninput="fmtTime(this)">
-        </div>
-      </div>
 
-      <!-- Suhu Teras + Status -->
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="lbl">Suhu Teras Direkod (°C)</label>
-          <input type="number" id="d${id}-tmp" step="0.1" min="0" max="120" placeholder="72.5"
-                 class="field">
+        <div class="bcard-divider"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+          <div>
+            <label style="display:block;font-family:'DM Mono',monospace;font-size:.6rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;opacity:.45;margin-bottom:.375rem;">Masa Air 70°C</label>
+            <input type="text" id="d${id}-wat" maxlength="7" placeholder="12:30" class="field" oninput="fmtTime(this)">
+          </div>
+          <div>
+            <label style="display:block;font-family:'DM Mono',monospace;font-size:.6rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;opacity:.45;margin-bottom:.375rem;">Masa Teras 70°C</label>
+            <input type="text" id="d${id}-cor" maxlength="7" placeholder="08:45" class="field" oninput="fmtTime(this)">
+          </div>
         </div>
-        <div>
-          <label class="lbl">Status Batch</label>
-          <select id="d${id}-sta" class="field">
-            <option value="Baik">Baik</option>
-            <option value="Lemah">Lemah</option>
-          </select>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+          <div>
+            <label style="display:block;font-family:'DM Mono',monospace;font-size:.6rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;opacity:.45;margin-bottom:.375rem;">Suhu Teras (°C)</label>
+            <input type="number" id="d${id}-tmp" step="0.1" min="0" max="120" placeholder="72.5" class="field">
+          </div>
+          <div>
+            <label style="display:block;font-family:'DM Mono',monospace;font-size:.6rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;opacity:.45;margin-bottom:.375rem;">Status Batch</label>
+            <select id="d${id}-sta" class="field">
+              <option value="Baik">Baik</option>
+              <option value="Lemah">Lemah</option>
+            </select>
+          </div>
         </div>
+
       </div>
     `;
 
@@ -685,37 +525,23 @@
   }
 
   function delBatch(id) {
-    if (batchList.length <= 1) {
-      toast('Sekurang-kurangnya satu batch diperlukan.', 'err');
-      return;
-    }
+    if (batchList.length <= 1) { toast('Sekurang-kurangnya satu batch diperlukan.', 'err'); return; }
     const el = document.getElementById('bc-' + id);
-    el.style.opacity      = '0';
-    el.style.transform    = 'scale(0.97) translateY(-6px)';
-    el.style.transition   = 'all 0.18s ease';
-    setTimeout(() => {
-      el.remove();
-      batchList = batchList.filter(b => b.id !== id);
-      calcSummary();
-    }, 180);
+    el.style.cssText += ';opacity:0;transform:scale(.97) translateY(-6px);transition:all .18s ease;';
+    setTimeout(() => { el.remove(); batchList = batchList.filter(b => b.id !== id); calcSummary(); }, 180);
   }
 
   function calcYield(id) {
     const live = parseFloat(document.getElementById(`d${id}-live`).value)  || 0;
     const yld  = parseFloat(document.getElementById(`d${id}-yield`).value) || 0;
-    const pct  = document.getElementById(`d${id}-pct`);
-    pct.value  = (live > 0 && yld >= 0)
-      ? (yld / live * 100).toFixed(1) + '%'
-      : '';
+    document.getElementById(`d${id}-pct`).value =
+      (live > 0 && yld >= 0) ? (yld / live * 100).toFixed(1) + '%' : '';
     calcSummary();
   }
 
-  // Auto-format mm:ss as user types (digits only, colon inserted)
   function fmtTime(inp) {
     const digits = inp.value.replace(/\D/g, '');
-    inp.value = digits.length >= 3
-      ? digits.slice(0, digits.length - 2) + ':' + digits.slice(-2)
-      : digits;
+    inp.value = digits.length >= 3 ? digits.slice(0, digits.length - 2) + ':' + digits.slice(-2) : digits;
   }
 
   function calcSummary() {
@@ -724,9 +550,7 @@
       live += parseFloat(document.getElementById(`d${id}-live`)?.value)  || 0;
       yld  += parseFloat(document.getElementById(`d${id}-yield`)?.value) || 0;
     });
-    const n   = batchList.length;
-    const avg = live > 0 ? (yld / live * 100).toFixed(1) + '%' : '— %';
-
+    const n = batchList.length, avg = live > 0 ? (yld / live * 100).toFixed(1) + '%' : '—';
     document.getElementById('s-count').textContent  = n;
     document.getElementById('s-live').textContent   = live.toFixed(2) + ' kg';
     document.getElementById('s-yield').textContent  = yld.toFixed(2) + ' kg';
@@ -734,25 +558,17 @@
     document.getElementById('active-count').textContent = n;
   }
 
-  // ── FORM SUBMISSION ──────────────────────────────────────────
+  // ── SUBMIT ───────────────────────────────────────────────────
   async function submitData() {
     const url = localStorage.getItem(HOOK_KEY);
-    if (!url) {
-      showHookBanner();
-      toast('Tetapkan URL webhook dahulu.', 'err');
-      return;
-    }
+    if (!url) { showHookBanner(); toast('Tetapkan URL webhook dahulu.', 'err'); return; }
 
-    // Build rows with validation
     const rows = [];
     for (const { id } of batchList) {
-      const date  = document.getElementById(`d${id}-date`).value;
-      const live  = document.getElementById(`d${id}-live`).value;
-      const yld   = document.getElementById(`d${id}-yield`).value;
-      if (!date || !live || !yld) {
-        toast(`Batch ${id}: Tarikh, Berat Hidup & Berat Hasil diperlukan.`, 'err');
-        return;
-      }
+      const date = document.getElementById(`d${id}-date`).value;
+      const live = document.getElementById(`d${id}-live`).value;
+      const yld  = document.getElementById(`d${id}-yield`).value;
+      if (!date || !live || !yld) { toast(`Batch ${id}: Tarikh & berat diperlukan.`, 'err'); return; }
       rows.push({
         date,
         batchNo:      id,
@@ -766,25 +582,17 @@
       });
     }
 
-    // Loading state
     const btn = document.getElementById('submit-btn');
     btn.disabled = true;
     document.getElementById('submit-label').textContent = 'Menghantar…';
     document.getElementById('send-icon').classList.add('spin-anim');
 
     try {
-      // mode: no-cors — fire-and-forget; GAS receives correctly
-      await fetch(url, {
-        method:  'POST',
-        mode:    'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ batches: rows }),
-      });
-      toast(`${rows.length} batch berjaya dihantar ✓`, 'ok');
+      await fetch(url, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ batches: rows }) });
+      toast(`${rows.length} batch dihantar ✓`, 'ok');
       setTimeout(resetForm, 1800);
-    } catch {
-      toast('Gagal menghantar. Semak sambungan internet.', 'err');
-    } finally {
+    } catch { toast('Gagal menghantar. Semak sambungan.', 'err'); }
+    finally {
       btn.disabled = false;
       document.getElementById('submit-label').textContent = 'Hantar ke Google Sheet';
       document.getElementById('send-icon').classList.remove('spin-anim');
@@ -793,138 +601,111 @@
 
   function resetForm() {
     document.getElementById('batch-wrap').innerHTML = '';
-    batchList = [];
-    batchSeq  = 0;
-    addBatch();
+    batchList = []; batchSeq = 0; addBatch();
   }
 
-  // ── MANAGER PIN ──────────────────────────────────────────────
+  // ── PIN ──────────────────────────────────────────────────────
   function checkPIN() {
     const v = document.getElementById('pin-in').value;
-    const errEl  = document.getElementById('pin-err');
-    const pinEl  = document.getElementById('pin-in');
-
     if (v === PIN) {
       unlocked = true;
-      pinEl.value = '';
-      errEl.classList.add('hidden');
-      showView('dash');
-      activateTab('manager');
-      fetchLogs();
+      document.getElementById('pin-in').value = '';
+      document.getElementById('pin-err').classList.add('hidden');
+      showView('dash'); activateTab('manager'); fetchLogs();
     } else {
-      errEl.classList.remove('hidden');
-      pinEl.value = '';
-      pinEl.style.borderColor = '#f43f5e';
-      setTimeout(() => { pinEl.style.borderColor = ''; }, 1200);
+      document.getElementById('pin-err').classList.remove('hidden');
+      document.getElementById('pin-in').value = '';
+      const el = document.getElementById('pin-in');
+      el.style.borderColor = '#f43f5e';
+      setTimeout(() => { el.style.borderColor = ''; }, 1200);
     }
   }
 
-  // ── MANAGER DASHBOARD ────────────────────────────────────────
+  // ── MANAGER DATA ─────────────────────────────────────────────
   async function fetchLogs() {
     const url = localStorage.getItem(HOOK_KEY);
     if (!url) { toast('Tetapkan URL webhook dahulu.', 'err'); return; }
-
-    const ri  = document.getElementById('ri');
-    const btn = document.getElementById('refresh-btn');
-    ri.classList.add('spin-anim');
-    btn.disabled = true;
-
+    const ri = document.getElementById('ri'), btn = document.getElementById('refresh-btn');
+    ri.classList.add('spin-anim'); btn.disabled = true;
     try {
-      const r = await fetch(`${url}?action=getLogs&pin=${PIN}`, { cache: 'no-store' });
+      const r = await fetch(`${url}?action=getLogs&pin=${PIN}`, { cache:'no-store' });
       const j = await r.json();
-      if (j.success) {
-        allRows = j.data || [];
-        applyFilter();
-        toast(`${allRows.length} rekod dimuatkan.`, 'ok');
-      } else {
-        toast('Ralat: ' + (j.error || 'Unknown'), 'err');
-      }
-    } catch {
-      toast('Gagal muat data. Semak URL webhook.', 'err');
-    } finally {
-      ri.classList.remove('spin-anim');
-      btn.disabled = false;
-    }
+      if (j.success) { allRows = j.data || []; applyFilter(); toast(`${allRows.length} rekod dimuatkan.`, 'ok'); }
+      else toast('Ralat: ' + (j.error || 'Unknown'), 'err');
+    } catch { toast('Gagal muat data. Semak URL webhook.', 'err'); }
+    finally { ri.classList.remove('spin-anim'); btn.disabled = false; }
   }
 
   function applyFilter() {
-    const m    = document.getElementById('month-pick').value; // "YYYY-MM"
-    const data = m
-      ? allRows.filter(r => String(r['Date'] || '').startsWith(m))
-      : allRows;
-    renderTable(data);
-    renderStats(data);
+    const m = document.getElementById('month-pick').value;
+    const data = m ? allRows.filter(r => String(r['Date'] || '').startsWith(m)) : allRows;
+    renderTable(data); renderStats(data);
   }
 
   function renderTable(data) {
     const tbody = document.getElementById('tbl-body');
     if (!data.length) {
-      tbody.innerHTML = `
-        <tr><td colspan="9" class="mono text-xs opacity-30 text-center py-12">
-          No records for this period.
-        </td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="9" class="mono text-xs opacity-30 text-center py-12">Tiada rekod untuk tempoh ini.</td></tr>`;
       return;
     }
-    tbody.innerHTML = data.map((r, i) => {
-      const status  = r['Status'] || '';
-      const bc      = status === 'Baik' ? 'badge-good' : 'badge-weak';
-      const rowCls  = i % 2 === 1 ? 'row-alt' : '';
+
+    const rows = data.map((r, i) => {
+      const status = r['Status'] || '';
+      const bc = status === 'Baik' ? 'badge-good' : 'badge-weak';
+      const alt = i % 2 === 1 ? 'row-alt' : '';
       return `
-        <tr class="tbl-border border-b ${rowCls}">
-          <td class="mono text-xs px-4 py-2.5 whitespace-nowrap">${r['Date'] || '—'}</td>
+        <tr class="${alt} border-b border-slate-100 dark:border-[#3a506b]/30">
+          <td class="tbl-date mono text-xs px-4 py-2.5 whitespace-nowrap font-medium border-r border-slate-100 dark:border-[#3a506b]/40">${r['Date'] || '—'}</td>
           <td class="mono text-xs px-3 py-2.5 text-center">${r['Batch No.'] || '—'}</td>
-          <td class="mono text-xs px-3 py-2.5 text-right">${formatNum(r['Live Weight (kg)'])}</td>
-          <td class="mono text-xs px-3 py-2.5 text-right">${formatNum(r['Yield Weight (kg)'])}</td>
-          <td class="mono text-xs px-3 py-2.5 text-right text-teal-500 dark:text-teal-400">${r['Yield %'] ? r['Yield %'] + '%' : '—'}</td>
+          <td class="mono text-xs px-3 py-2.5 text-right">${fmtN(r['Live Weight (kg)'])}</td>
+          <td class="mono text-xs px-3 py-2.5 text-right">${fmtN(r['Yield Weight (kg)'])}</td>
+          <td class="mono text-xs px-3 py-2.5 text-right font-medium text-teal-600 dark:text-[#5bc0be]">${r['Yield %'] != null && r['Yield %'] !== '' ? r['Yield %'] + '%' : '—'}</td>
           <td class="mono text-xs px-3 py-2.5 text-center">${r['Water 70°C Time'] || '—'}</td>
           <td class="mono text-xs px-3 py-2.5 text-center">${r['Core 70°C Time']  || '—'}</td>
-          <td class="mono text-xs px-3 py-2.5 text-center">${r['Core Temp (°C)']  ? r['Core Temp (°C)'] + '°' : '—'}</td>
-          <td class="mono text-xs px-3 py-2.5 text-center">
-            <span class="badge ${bc}">${status || '—'}</span>
-          </td>
+          <td class="mono text-xs px-3 py-2.5 text-center">${r['Core Temp (°C)'] != null && r['Core Temp (°C)'] !== '' ? r['Core Temp (°C)'] + '°' : '—'}</td>
+          <td class="mono text-xs px-3 py-2.5 text-center"><span class="badge ${bc}">${status || '—'}</span></td>
         </tr>`;
     }).join('');
+
+    // Totals footer
+    const live = data.reduce((s,r) => s + (parseFloat(r['Live Weight (kg)']) || 0), 0);
+    const yld  = data.reduce((s,r) => s + (parseFloat(r['Yield Weight (kg)']) || 0), 0);
+    const avg  = live > 0 ? (yld / live * 100).toFixed(1) + '%' : '—';
+    const foot = `
+      <tr class="tbl-foot border-t-2 border-slate-200 dark:border-[#3a506b]">
+        <td class="tbl-date mono text-xs px-4 py-2.5 font-black uppercase tracking-wide text-slate-500 border-r border-slate-200 dark:border-[#3a506b]">Total</td>
+        <td class="mono text-xs px-3 py-2.5 text-center font-black text-slate-500">${data.length}</td>
+        <td class="mono text-xs px-3 py-2.5 text-right font-black">${live.toFixed(2)}</td>
+        <td class="mono text-xs px-3 py-2.5 text-right font-black">${yld.toFixed(2)}</td>
+        <td class="mono text-xs px-3 py-2.5 text-right font-black text-teal-600 dark:text-[#5bc0be]">${avg}</td>
+        <td colspan="4"></td>
+      </tr>`;
+
+    tbody.innerHTML = rows + foot;
   }
 
-  function formatNum(v) {
-    const n = parseFloat(v);
-    return isNaN(n) ? '—' : n.toFixed(2);
-  }
+  function fmtN(v) { const n = parseFloat(v); return isNaN(n) ? '—' : n.toFixed(2); }
 
   function renderStats(data) {
-    const uniqueDates = new Set(data.map(r => r['Date'])).size;
-    const nBatches    = data.length;
-    const live = data.reduce((s, r) => s + (parseFloat(r['Live Weight (kg)'])  || 0), 0);
-    const yld  = data.reduce((s, r) => s + (parseFloat(r['Yield Weight (kg)']) || 0), 0);
-    const avg  = live > 0 ? (yld / live * 100).toFixed(1) + '%' : '—';
-
-    document.getElementById('ds-sess').textContent  = uniqueDates || '—';
-    document.getElementById('ds-batch').textContent = nBatches    || '—';
+    const dates = new Set(data.map(r => r['Date'])).size;
+    const live  = data.reduce((s,r) => s + (parseFloat(r['Live Weight (kg)'])  || 0), 0);
+    const yld   = data.reduce((s,r) => s + (parseFloat(r['Yield Weight (kg)']) || 0), 0);
+    const avg   = live > 0 ? (yld / live * 100).toFixed(1) + '%' : '—';
+    document.getElementById('ds-sess').textContent  = dates        || '—';
+    document.getElementById('ds-batch').textContent = data.length  || '—';
     document.getElementById('ds-avg').textContent   = avg;
   }
 
   // ── TOAST ────────────────────────────────────────────────────
   function toast(msg, type) {
-    const el   = document.getElementById('toast');
-    const dark = document.getElementById('html-root').classList.contains('dark');
-
+    const el = document.getElementById('toast');
+    const dk = document.getElementById('html-root').classList.contains('dark');
     document.getElementById('t-icon').textContent = type === 'ok' ? '✓' : '⚠';
     document.getElementById('t-msg').textContent  = msg;
-
-    if (type === 'ok') {
-      Object.assign(el.style, {
-        background: dark ? '#0d2e20' : '#f0fdf4',
-        color:      dark ? '#34d399' : '#166534',
-        border:     dark ? '1.5px solid #065f46' : '1.5px solid #bbf7d0',
-      });
-    } else {
-      Object.assign(el.style, {
-        background: dark ? '#2d0a0a' : '#fef2f2',
-        color:      dark ? '#fca5a5' : '#991b1b',
-        border:     dark ? '1.5px solid #7f1d1d' : '1.5px solid #fecaca',
-      });
-    }
-
+    Object.assign(el.style, type === 'ok'
+      ? { background: dk ? '#0d2e20' : '#f0fdf4', color: dk ? '#34d399' : '#166534', border: dk ? '2px solid #065f46' : '2px solid #bbf7d0' }
+      : { background: dk ? '#2d0a0a' : '#fef2f2', color: dk ? '#fca5a5' : '#991b1b', border: dk ? '2px solid #7f1d1d' : '2px solid #fecaca' }
+    );
     el.classList.add('show');
     clearTimeout(toastTmr);
     toastTmr = setTimeout(() => el.classList.remove('show'), 3500);
